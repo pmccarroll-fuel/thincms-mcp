@@ -46,6 +46,10 @@ export function requiredLevel(toolName: string): Level {
 const LEVEL_OVERRIDES: Record<string, Level> = {
   thincms_create_document_type: "manage",
   thincms_update_document_type: "manage",
+  thincms_get_report_settings: "manage",
+  thincms_update_report_settings: "manage",
+  // Emails the caller only; the API needs analytics view.
+  thincms_send_marketing_report: "view",
 };
 
 // Tools that also need a separately granted permission (P-7).

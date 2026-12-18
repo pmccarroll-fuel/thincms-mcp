@@ -27,6 +27,7 @@ import { registerPopupTools } from "./popups.js";
 import { registerShareButtonTools } from "./share-buttons.js";
 import { registerRedirectTools } from "./redirects.js";
 import { registerAnalyticsTools } from "./analytics.js";
+import { registerReportTools } from "./report.js";
 import { registerSiteTools } from "./sites.js";
 import { registerSeoTools } from "./seo.js";
 import { registerCourseTools } from "./courses.js";
@@ -130,6 +131,7 @@ export function registerAllTools(server: McpServer, client: ThinCMSClient): Tool
   inModule("content", () => registerShareButtonTools(server, client));
   inModule("content", () => registerRedirectTools(server, client));
   inModule("analytics", () => registerAnalyticsTools(server, client));
+  inModule("analytics", () => registerReportTools(server, client));
   inModule(null, () => registerSiteTools(server, client));
   inModule("content", () => registerSeoTools(server, client));
   inModule("courses", () => registerCourseTools(server, client));

@@ -118,3 +118,22 @@ describe("void needs the documents.void grant (P-7)", () => {
     expect(g.enabledNames().sort()).toEqual(["thincms_get_signed_copy", "thincms_void_document"]);
   });
 });
+
+describe("marketing report tools", () => {
+  it("reading and self-send need analytics view; schedule needs manage", () => {
+    const g = new ToolGate();
+    for (const n of ["thincms_marketing_report", "thincms_send_marketing_report", "thincms_get_report_settings", "thincms_update_report_settings"]) g.add(n, { enabled: true }, "analytics");
+    g.apply({ analytics: "view" });
+    expect(g.enabledNames().sort()).toEqual(["thincms_marketing_report", "thincms_send_marketing_report"]);
+    g.apply({ analytics: "edit" });
+    expect(g.enabledNames()).toHaveLength(2);
+    g.apply({ analytics: "manage" });
+    expect(g.enabledNames()).toHaveLength(4);
+  });
+
+  it("sending yourself a copy skips the production write guard; changing the schedule doesn't", async () => {
+    const { isNonLiveReportPath } = await import("../src/client.js");
+    expect(isNonLiveReportPath("/report/send-test?period=7d")).toBe(true);
+    expect(isNonLiveReportPath("/report/settings")).toBe(false);
+  });
+});

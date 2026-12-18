@@ -176,7 +176,7 @@ export class ThinCMSClient {
     const override = getCurrentOverride();
     // Staging into a release, and release bookkeeping, change nothing live.
     // Publishing / scheduling a release still needs confirmation.
-    if (override?.releaseId || (path && (isNonLiveReleasePath(path) || isNonLiveDocumentPath(path)))) return null;
+    if (override?.releaseId || (path && (isNonLiveReleasePath(path) || isNonLiveDocumentPath(path) || isNonLiveReportPath(path)))) return null;
     const targetSiteId = override?.siteId ?? this.siteId;
     if (!this.isProductionSite(targetSiteId)) return null;
     if (override?.confirmProductionWrite === true) return null;
@@ -602,6 +602,11 @@ export function isNonLiveDocumentPath(path: string): boolean {
   if (/^\/documents\/[^/]+$/.test(p)) return true;         // update draft
   if (/^\/documents\/[^/]+\/preview$/.test(p)) return true;
   return false;
+}
+
+/** Emailing yourself a copy of the marketing report changes nothing on the site. */
+export function isNonLiveReportPath(path: string): boolean {
+  return path.split('?')[0] === '/report/send-test';
 }
 
 export function isNonLiveReleasePath(path: string): boolean {
